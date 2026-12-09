@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the radical is the empty product 1. The restriction n ≥ 2 in B also excludes 0, whose prime factorization is outside the paper’s domain.",
+      "clause": "radical-and-prime-exponents",
+      "conclusion": "Taking the product in ℕ and coercing it to ℝ preserves the radical exactly. The exponent in the strict comparison is v_p(n) + 1.",
+      "definitions": "Nat.primeFactors is the finset of prime divisors of positive n. The exponent n.factorization p gives v_p(n), and zelinskyRadical multiplies the primes in that finset.",
+      "dependencies": "Mathlib supplies Nat.primeFactors, Nat.factorization, and the finite product. The definitions of the exponents and R appear in §1 on printed p. 1.",
+      "hypotheses": "The manuscript starts from positive n. The B predicate restricts n further to n ≥ 2 before using its prime-power components.",
+      "nonvacuity": "For n = 72 the distinct prime factors are 2 and 3, so the radical is 6 and the corresponding component powers in the inequality are 16 and 9.",
+      "quantifiers": "For each positive integer n, the radical product takes each distinct prime divisor once. The component exponent is evaluated separately for each such prime.",
+      "scope_and_credit": "These are the radical and prime-exponent conventions Joshua Zelinsky uses to define B in §3. They also appear in the paper’s separate Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the paper’s all-components condition is applied vacuously to 1, excluding it from B leaves B ∩ C intact because σ(1) = 1 < 2. Equality at the component threshold is excluded.",
+      "clause": "all-prime-components",
+      "conclusion": "An integer belongs to B exactly when all its prime-power components meet the strict radical bound, subject to the frozen lower endpoint.",
+      "definitions": "The threshold is twice the product of the distinct prime divisors. The compared power of p has exponent v_p(n) + 1, and the order is the real strict order.",
+      "dependencies": "This clause uses zelinskyRadical and Mathlib’s prime factor finset and factorization. Section 3, p. 9, defines B using the all-components condition.",
+      "hypotheses": "The set B is defined on integers n ≥ 2 in the frozen manuscript, independently of the primitivity and divisor-sum conditions defining C.",
+      "nonvacuity": "For 105 the powers are 9, 25 and 49, each below 210, as in the paper’s example. For 2 the single power is 4 and the threshold is 4, so 2 is excluded.",
+      "quantifiers": "Membership requires the strict comparison for every p in n.primeFactors. For n ≥ 2 these primes are exactly the distinct p_i in the paper’s factorization.",
+      "scope_and_credit": "Zelinsky’s B in §3 uses every component. The adjacent definition of A and the earlier Conjecture 1 use an existential component condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison d < n excludes n from the proper-divisor test. The count excludes 0 even if the ambient natural-number predicate has a value there, and 1 is deficient.",
+      "clause": "primitive-non-deficiency",
+      "conclusion": "On the counted domain the Lean predicate is exactly membership in C and allows even and odd n, including perfect numbers whose proper divisors are deficient.",
+      "definitions": "ArithmeticFunction.sigma 1 gives the sum of positive divisors. Negating its strict deficiency test gives σ(n) ≥ 2n, and the strict deficiency test applies to each proper divisor.",
+      "dependencies": "Mathlib’s divisor finset and ArithmeticFunction.sigma implement §1, p. 1. Section 3, p. 9, takes C to be the family of primitive non-deficient numbers.",
+      "hypotheses": "The counts use only positive n. For positive n, n.divisors enumerates its positive divisors, and the comparison d < n restricts the enumeration to proper divisors.",
+      "nonvacuity": "For n = 6 the divisor sum is 12 and the proper divisors 1, 2 and 3 have sums 1, 3 and 4. Thus equality at the non-deficiency threshold occurs within C.",
+      "quantifiers": "For each candidate n the first condition concerns n itself, and the second quantifies over every d in n.divisors with d < n.",
+      "scope_and_credit": "This is Zelinsky’s unrestricted family C. The paper separately uses its odd subfamily C_O and its subfamilies C_M avoiding specified prime divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval is empty at X = 0 and includes X itself at positive X. The finitely many cutoffs below 6 do not affect the quotient’s atTop limit.",
+      "clause": "inclusive-count",
+      "conclusion": "The numerator and denominator use the same inclusive counting operation. Since floor(x) tends to infinity, a limit over natural cutoffs gives the real-cutoff limit, and restriction to natural cutoffs gives the converse.",
+      "definitions": "Finset.Icc 1 X enumerates the inclusive interval, and the cardinality of its filter counts exactly the elements of S in that interval.",
+      "dependencies": "The definition uses Mathlib Finset.Icc, filter and card with classical membership decidability. The inclusive S(x) convention is given on p. 9.",
+      "hypotheses": "Only positive integers are counted. For each real cutoff x ≥ 1, the paper’s count agrees with the count at the natural cutoff floor(x).",
+      "nonvacuity": "At X = 6 the count of C is positive because 6 is primitive non-deficient and belongs to the interval. This witness remains counted at all larger cutoffs.",
+      "quantifiers": "The count is defined for every S ⊆ ℕ and every natural cutoff X. The interval filter tests membership of each positive integer n ≤ X.",
+      "scope_and_credit": "The counting convention belongs to Zelinsky’s §3. Passing to natural cutoffs implements that convention for sets of positive integers in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total real division used in Lean only supplies values at zero-denominator cutoffs below 6. These values have no effect on convergence, and using floor(x) handles the real cutoff.",
+      "clause": "relative-density-zero",
+      "conclusion": "The frozen proposition asserts that the real quotient tends to zero, which is the direction in Conjecture 11. The later TrureTuring result derives limit one and negates this proposition.",
+      "definitions": "The numerator counts the intersection of B with C and is cast to ℝ before division. The denominator is the count of the entire primitive non-deficient family C, also coerced to ℝ.",
+      "dependencies": "The limit uses Mathlib Filter.Tendsto, Filter.atTop and the real topology. The upstream negation is a separate declaration and the target imports Mathlib alone.",
+      "hypotheses": "The only restrictions on counted n are those in the definitions of B and C and the common positive inclusive cutoff. The denominator is eventually positive because C contains 6.",
+      "nonvacuity": "The denominator stays positive for X ≥ 6. The paper’s 945 example is in B ∩ C, and 6 gives an earlier intersection witness with 4 and 9 both below 12.",
+      "quantifiers": "The atTop filter varies X over naturals without any parity restriction or parameter of excluded primes. The real target filter is the neighborhood filter of zero.",
+      "scope_and_credit": "Joshua Zelinsky proposed the zero limit in arXiv:2005.12115v5, §3, p. 9. The later limit-one refutation is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc8d31fbdd709e7be6ca87fc2fa2e1d6fe0930740c2b7dc3a08fe8642b0367da",
+  "repository": "lean4human/L4H-20261209-112546-82B9-ZelinskyConjecture11RelativeDensity",
+  "reviewer_operation": "site-review-cFit0bOabvIko1XWuOIOdACJoNWkef_HpU_dCxCamu4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 and the definitions preceding Conjecture 11 in §3 account for the divisor-sum threshold, every proper divisor, radical and component exponents, the universal strict comparison in B, the unrestricted family C and inclusive counts. Conjecture 11 supplies the intersection numerator, the C denominator and the zero limit. Since 1 is deficient, the lower bound n ≥ 2 for B has no effect on the intersection. Since 6 belongs to C, the real quotient is eventually defined in the ordinary sense. Taking floor of the real cutoff preserves both counts, so the natural-cutoff formulation expresses the complete conjecture.",
+  "source_digest": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585",
+  "target_id": "proposition"
+}

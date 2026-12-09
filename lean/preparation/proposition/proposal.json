@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors, let $\\operatorname{rad}(n)$ be the product of its distinct prime divisors, and let $v_p(n)$ be the exponent of $p$ in $n$.",
+      "id": "radical-and-prime-exponents",
+      "lean_fragment": "def zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\n/-- The set B in §3 of arXiv:2005.12115v5. -/\ndef zelinskyComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B=\\{n\\ge 2 \\mid p^{v_p(n)+1}<2\\operatorname{rad}(n)\\text{ for every prime }p\\mid n\\}.",
+      "id": "all-prime-components",
+      "lean_fragment": "def zelinskyComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be the set of primitive non-deficient positive integers. Its members satisfy $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$.",
+      "id": "primitive-non-deficiency",
+      "lean_fragment": "def zelinskyPrimitiveNonDeficient (n : ℕ) : Prop :=\n  ¬ ((ArithmeticFunction.sigma 1 n : ℝ) < 2 * n) ∧\n    ∀ d ∈ n.divisors, d < n → (ArithmeticFunction.sigma 1 d : ℝ) < 2 * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $S$ of positive integers, write $S(x)=|\\{n\\in S\\mid 1\\le n\\le x\\}|$.",
+      "id": "inclusive-count",
+      "lean_fragment": "noncomputable def zelinskyCount (S : Set ℕ) (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ S)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Zelinsky’s Conjecture 11,\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C)(x)}{C(x)}=0.\n$$",
+      "id": "relative-density-zero",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto (fun X : ℕ =>\n    (zelinskyCount (zelinskyComponentSet ∩ {n | zelinskyPrimitiveNonDeficient n}) X : ℝ) /\n      zelinskyCount {n | zelinskyPrimitiveNonDeficient n} X)\n    Filter.atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce899c9f73d88318b6e9f18047061fb5f1d295d3",
+  "reading": {
+    "en": {
+      "contribution": "The target states the original zero limit for the entire family C, with the numerator restricted to its intersection with B and with inclusive counts.",
+      "credit": "Joshua Zelinsky posed Conjecture 11 in arXiv:2005.12115v5, §3, p. 9. TrureTuring contributors later formalized a refutation by proving limit one for the same quotient.",
+      "motivation": "The quotient measures how frequently every prime-power component satisfies the radical inequality among the primitive non-deficient numbers.",
+      "statement": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors, let $\\operatorname{rad}(n)$ be the product of its distinct prime divisors, and let $v_p(n)$ be the exponent of $p$ in $n$. Define\n$$\nB=\\{n\\ge 2 \\mid p^{v_p(n)+1}<2\\operatorname{rad}(n)\\text{ for every prime }p\\mid n\\}.\n$$\n\nLet $C$ be the set of primitive non-deficient positive integers. Its members satisfy $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$. For a set $S$ of positive integers, write $S(x)=|\\{n\\in S\\mid 1\\le n\\le x\\}|$.\n\nProve or disprove Zelinsky’s Conjecture 11,\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C)(x)}{C(x)}=0.\n$$",
+      "title": "Zelinsky’s Conjecture 11 on radical inequalities for primitive non-deficient numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题保留猜想的零极限方向，分母对整个本原非亏数集合计数，分子对交集计数，两者均包含上端点。",
+      "credit": "Joshua Zelinsky 在 arXiv:2005.12115v5 第 3 节第 9 页提出猜想 11。TrureTuring 贡献者随后对同一比值形式化证明了极限为一，并据此否证猜想。",
+      "motivation": "这个比值衡量本原非亏数中，每个素数幂分量都满足严格根积不等式的整数所占的比例。",
+      "statement": "对正整数 $n$，记 $\\sigma(n)$ 为其正因子之和，$\\operatorname{rad}(n)$ 为其不同素因子的乘积，$v_p(n)$ 为 $p$ 在 $n$ 的素因子分解中的指数。令\n$$\nB=\\{n\\ge 2 \\mid \\text{对每个素数 }p\\mid n,\\ p^{v_p(n)+1}<2\\operatorname{rad}(n)\\}.\n$$\n\n令 $C$ 为本原非亏数的集合。其中每个正整数 $n$ 满足 $\\sigma(n)\\ge 2n$，且每个正真因子 $d$ 都满足 $\\sigma(d)<2d$。对正整数集合 $S$，记 $S(x)=|\\{n\\in S\\mid 1\\le n\\le x\\}|$。\n\n证明或否证 Zelinsky 的猜想 11 所断言的极限\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C)(x)}{C(x)}=0.\n$$",
+      "title": "本原非亏数中满足根积不等式的相对密度（Zelinsky 猜想 11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112546-82B9-ZelinskyConjecture11RelativeDensity",
+  "review_scope": {
+    "boundary_cases": "Perfect numbers count when their proper divisors are deficient. Equality in the prime-component bound fails B membership. The count excludes 0 and 1 is deficient.",
+    "correspondence": {
+      "conclusion": "The real quotient of the inclusive intersection count by the inclusive C count tends to zero at infinity.",
+      "correspondence": "The definitions and bounds are preserved in the English and Chinese statements and Lean. Restricting the cutoff to naturals is equivalent by floor, and excluding 1 from B leaves the intersection unchanged.",
+      "definitions": "Section 1 gives σ, the radical and primitive non-deficiency. Section 3 defines B by the strict bound at all prime factors, C by primitive non-deficiency, and the inclusive counting function.",
+      "hypotheses": "The divisor and prime-component tests use positive integers. Primitivity tests all positive proper divisors, and the frozen manuscript takes n ≥ 2 in B.",
+      "reviewer": "site-review-cFit0bOabvIko1XWuOIOdACJoNWkef_HpU_dCxCamu4",
+      "scope": "This registration covers the full family C in Conjecture 11 on p. 9. Conjectures 10 and 12–15 and the separate question about B(x) each have their own source statement.",
+      "source_statement": "Conjecture 11 in §3, printed p. 9, of arXiv:2005.12115v5 asserts that (B ∩ C)(x)/C(x) tends to zero as x tends to infinity."
+    },
+    "dependencies": "The source correspondence uses §1, p. 1 and §3, p. 9 of arXiv:2005.12115v5. The frozen target uses Mathlib arithmetic functions, factorization, finset counts and filters.",
+    "domains": "The underlying sets contain positive integers. Lean counts natural cutoffs, forms the quotient in ℝ, and uses the ordinary real neighborhoods of zero.",
+    "nonvacuity": "The integer 6 belongs to C and B. Its proper divisors 1, 2 and 3 are deficient, its divisor sum is 12, and 4 and 9 are both smaller than 12. The denominator is positive from cutoff 6 onward.",
+    "preparer": "site-publication-ce899c9f73d88318b6e9f18047061fb5f1d295d3",
+    "reviewer": "site-review-cFit0bOabvIko1XWuOIOdACJoNWkef_HpU_dCxCamu4",
+    "source_sha256": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585",
+    "target_digest": "6f7adf1b9328454588f4ef39b8257434e8f1e30bfce5c7434bf048fa04b3bba5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2005.12115v5, §3, Conjecture 11, printed p. 9. The sets B and C and the counting convention appear on the same page.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky proposed the zero limit in the cited version. TrureTuring contributors supplied a formal refutation by proving that the ratio tends to 1.",
+    "revision": "ce899c9f73d88318b6e9f18047061fb5f1d295d3",
+    "sha256": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585"
+  },
+  "source_digest": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585",
+  "sources": {
+    "README.md": {
+      "sha256": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\n/-- The radical of a positive integer is the product of its distinct prime divisors. -/\ndef zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\n/-- The set B in §3 of arXiv:2005.12115v5. -/\ndef zelinskyComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}\n\n/-- Non-deficiency and deficiency of every positive proper divisor. -/\ndef zelinskyPrimitiveNonDeficient (n : ℕ) : Prop :=\n  ¬ ((ArithmeticFunction.sigma 1 n : ℝ) < 2 * n) ∧\n    ∀ d ∈ n.divisors, d < n → (ArithmeticFunction.sigma 1 d : ℝ) < 2 * d\n\n/-- The inclusive counting function on positive integers. -/\nnoncomputable def zelinskyCount (S : Set ℕ) (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ S)).card\n\n/-- Zelinsky's Conjecture 11, arXiv:2005.12115v5, §3, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto (fun X : ℕ =>\n    (zelinskyCount (zelinskyComponentSet ∩ {n | zelinskyPrimitiveNonDeficient n}) X : ℝ) /\n      zelinskyCount {n | zelinskyPrimitiveNonDeficient n} X)\n    Filter.atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "6f7adf1b9328454588f4ef39b8257434e8f1e30bfce5c7434bf048fa04b3bba5"
+  },
+  "target_id": "proposition"
+}
