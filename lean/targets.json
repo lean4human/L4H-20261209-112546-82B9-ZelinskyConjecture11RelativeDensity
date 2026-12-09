@@ -24,6 +24,30 @@
           "value": "这个比值刻画本原非亏数中所有素数幂分量都满足严格根积不等式的整数所占的比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Perfect numbers count when their proper divisors are deficient. Equality in the prime-component bound fails B membership. The count excludes 0 and 1 is deficient.",
+        "correspondence": {
+          "conclusion": "The real quotient of the inclusive intersection count by the inclusive C count tends to zero at infinity.",
+          "correspondence": "The definitions and bounds are preserved in the English and Chinese statements and Lean. Restricting the cutoff to naturals is equivalent by floor, and excluding 1 from B leaves the intersection unchanged.",
+          "definitions": "Section 1 gives σ, the radical and primitive non-deficiency. Section 3 defines B by the strict bound at all prime factors, C by primitive non-deficiency, and the inclusive counting function.",
+          "hypotheses": "The divisor and prime-component tests use positive integers. Primitivity tests all positive proper divisors, and the frozen manuscript takes n ≥ 2 in B.",
+          "reviewer": "site-review-cFit0bOabvIko1XWuOIOdACJoNWkef_HpU_dCxCamu4",
+          "scope": "This registration covers the full family C in Conjecture 11 on p. 9. Conjectures 10 and 12–15 and the separate question about B(x) each have their own source statement.",
+          "source_statement": "Conjecture 11 in §3, printed p. 9, of arXiv:2005.12115v5 asserts that (B ∩ C)(x)/C(x) tends to zero as x tends to infinity."
+        },
+        "dependencies": "The source correspondence uses §1, p. 1 and §3, p. 9 of arXiv:2005.12115v5. The frozen target uses Mathlib arithmetic functions, factorization, finset counts and filters.",
+        "domains": "The underlying sets contain positive integers. Lean counts natural cutoffs, forms the quotient in ℝ, and uses the ordinary real neighborhoods of zero.",
+        "evidence": {
+          "audit_sha256": "b08e03ab3ebe2938b9b393ad47f62dc50005c523d78c3cba3470d10ceda7001c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc8d31fbdd709e7be6ca87fc2fa2e1d6fe0930740c2b7dc3a08fe8642b0367da"
+        },
+        "nonvacuity": "The integer 6 belongs to C and B. Its proper divisors 1, 2 and 3 are deficient, its divisor sum is 12, and 4 and 9 are both smaller than 12. The denominator is positive from cutoff 6 onward.",
+        "preparer": "site-publication-ce899c9f73d88318b6e9f18047061fb5f1d295d3",
+        "reviewer": "site-review-cFit0bOabvIko1XWuOIOdACJoNWkef_HpU_dCxCamu4",
+        "source_sha256": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585",
+        "target_digest": "6f7adf1b9328454588f4ef39b8257434e8f1e30bfce5c7434bf048fa04b3bba5"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "ce899c9f73d88318b6e9f18047061fb5f1d295d3",
         "sha256": "46a005da121f15b687ab8e260b6ccd168251587cbcc07dc72189f20b8305b585"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f7adf1b9328454588f4ef39b8257434e8f1e30bfce5c7434bf048fa04b3bba5"
     }
   }
